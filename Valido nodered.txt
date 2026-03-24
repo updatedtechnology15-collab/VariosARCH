@@ -1,0 +1,1140 @@
+[
+    {
+        "id": "e50697271c87465b",
+        "type": "tab",
+        "label": "Flujo csv2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d9472f3c57f20fea",
+        "type": "serial in",
+        "z": "e50697271c87465b",
+        "name": "",
+        "serial": "d4eeec4d256fa450",
+        "x": 170,
+        "y": 200,
+        "wires": [
+            [
+                "f0a03546928ec1db"
+            ]
+        ]
+    },
+    {
+        "id": "f0a03546928ec1db",
+        "type": "json",
+        "z": "e50697271c87465b",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 330,
+        "y": 200,
+        "wires": [
+            [
+                "15aa6ec1a510a667"
+            ]
+        ]
+    },
+    {
+        "id": "15aa6ec1a510a667",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "Guardar Mem Arduino",
+        "func": "// Guardamos los datos del Arduino en memoria (cada 2s)\nif (msg.payload) {\n    flow.set(\"v_lux\", msg.payload.LUX);\n    flow.set(\"v_temp\", msg.payload.TEMP);\n    flow.set(\"v_hum\", msg.payload.HUM);\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 200,
+        "wires": [
+            [
+                "c48f4548e9ca7060",
+                "0056f345b3c8780f",
+                "c7ca78dfd5773df6"
+            ]
+        ]
+    },
+    {
+        "id": "c450247529292f3d",
+        "type": "inject",
+        "z": "e50697271c87465b",
+        "name": "Reloj 50ms",
+        "props": [],
+        "repeat": "0.05",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 770,
+        "y": 380,
+        "wires": [
+            [
+                "51baaa70277e5632"
+            ]
+        ]
+    },
+    {
+        "id": "c48f4548e9ca7060",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "function 2",
+        "func": "msg.payload = msg.payload.LUX;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 120,
+        "wires": [
+            [
+                "cf4ef592df6afbb6"
+            ]
+        ]
+    },
+    {
+        "id": "0056f345b3c8780f",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "function 3",
+        "func": "msg.payload = msg.payload.TEMP;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 200,
+        "wires": [
+            [
+                "7402c93232e6f5b3"
+            ]
+        ]
+    },
+    {
+        "id": "c7ca78dfd5773df6",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "function 4",
+        "func": "msg.payload = msg.payload.HUM;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 280,
+        "wires": [
+            [
+                "9c568bb35a74998d"
+            ]
+        ]
+    },
+    {
+        "id": "cf4ef592df6afbb6",
+        "type": "ui_gauge",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "168eec39b9c1820a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "ILUMINACION",
+        "label": "lx",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "1500",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 900,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "7402c93232e6f5b3",
+        "type": "ui_gauge",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "168eec39b9c1820a",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "TEMPERATURA",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 910,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "9c568bb35a74998d",
+        "type": "ui_gauge",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "168eec39b9c1820a",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "HUMEDAD",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 890,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "1294f61fbc437099",
+        "type": "s7 in",
+        "z": "e50697271c87465b",
+        "endpoint": "0a7e73167088d6ae",
+        "mode": "single",
+        "variable": "AM2 Presion izquierda",
+        "diff": true,
+        "name": "LOGO presion izq",
+        "x": 190,
+        "y": 500,
+        "wires": [
+            [
+                "a027f9e6849142f7"
+            ]
+        ]
+    },
+    {
+        "id": "11bc8937094de9a7",
+        "type": "ui_gauge",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "f1b77f071d5c0783",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Presión izquierda",
+        "label": "PSI",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "500",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 610,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "142870952cbc5e3c",
+        "type": "s7 in",
+        "z": "e50697271c87465b",
+        "endpoint": "0a7e73167088d6ae",
+        "mode": "single",
+        "variable": "AM3 Presion derecha",
+        "diff": true,
+        "name": "LOGO presion der",
+        "x": 190,
+        "y": 620,
+        "wires": [
+            [
+                "7fb32dbe119bd9d4"
+            ]
+        ]
+    },
+    {
+        "id": "c437a8a70ec22ee6",
+        "type": "ui_gauge",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "f1b77f071d5c0783",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Presión derecha",
+        "label": "PSI",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "1000",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 600,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "1c5efaa3aa6ca2e8",
+        "type": "ui_button",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "ec5ba61a708753e8",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "INICIAR EXCEL",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#009933",
+        "className": "",
+        "icon": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "recording",
+        "topicType": "str",
+        "x": 180,
+        "y": 720,
+        "wires": [
+            [
+                "b60b90384c4314ad"
+            ]
+        ]
+    },
+    {
+        "id": "89d35781e2137c65",
+        "type": "ui_button",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "ec5ba61a708753e8",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "DETENER Y GUARDAR",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "#cc0000",
+        "className": "",
+        "icon": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "topic": "recording",
+        "topicType": "str",
+        "x": 180,
+        "y": 760,
+        "wires": [
+            [
+                "b60b90384c4314ad"
+            ]
+        ]
+    },
+    {
+        "id": "25bd373766b9e7be",
+        "type": "change",
+        "z": "e50697271c87465b",
+        "name": "Mem P_Izq",
+        "rules": [
+            {
+                "t": "set",
+                "p": "v_p_izq",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 590,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a260d25b9ed6e880",
+        "type": "change",
+        "z": "e50697271c87465b",
+        "name": "Mem P_Der",
+        "rules": [
+            {
+                "t": "set",
+                "p": "v_p_der",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 590,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d8f46ccf154a1fa5",
+        "type": "ui_led",
+        "z": "e50697271c87465b",
+        "order": 4,
+        "group": "ec5ba61a708753e8",
+        "width": 5,
+        "height": 3,
+        "label": "ESTADO:",
+        "labelPlacement": "left",
+        "labelAlignment": "center",
+        "colorForValue": [
+            {
+                "color": "#00ff00",
+                "value": "true",
+                "valueType": "bool"
+            },
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "LED Grabando",
+        "x": 680,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "cca8b4923dce26fe",
+        "type": "catch",
+        "z": "e50697271c87465b",
+        "name": "Captura de Errores PLC",
+        "scope": [
+            "1c5efaa3aa6ca2e8",
+            "89d35781e2137c65"
+        ],
+        "uncaught": false,
+        "x": 880,
+        "y": 740,
+        "wires": [
+            [
+                "9f4226bc6f2c5ea5"
+            ]
+        ]
+    },
+    {
+        "id": "9f4226bc6f2c5ea5",
+        "type": "debug",
+        "z": "e50697271c87465b",
+        "name": "Alerta de Desconexión",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "f1c65ed5dd15f356",
+        "type": "change",
+        "z": "e50697271c87465b",
+        "name": "Formatear Alerta de Error",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "⚠️ ¡Atención! Se ha perdido la comunicación con un equipo.",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 890,
+        "y": 660,
+        "wires": [
+            [
+                "cea3c76cde332225"
+            ]
+        ]
+    },
+    {
+        "id": "cea3c76cde332225",
+        "type": "ui_toast",
+        "z": "e50697271c87465b",
+        "position": "dialog",
+        "displayTime": "5",
+        "highlight": "red",
+        "sendall": true,
+        "outputs": 1,
+        "ok": "Entendido",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "Falla de Sistema",
+        "name": "Alerta en Dashboard",
+        "x": 1120,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "64f07cdf7e5680d1",
+        "type": "status",
+        "z": "e50697271c87465b",
+        "name": "Monitor Arduino",
+        "scope": [
+            "d9472f3c57f20fea"
+        ],
+        "x": 700,
+        "y": 900,
+        "wires": [
+            [
+                "bd8646658db9e093"
+            ]
+        ]
+    },
+    {
+        "id": "f4d189e053b8287c",
+        "type": "status",
+        "z": "e50697271c87465b",
+        "name": "Monitor PLC LOGO",
+        "scope": [
+            "1294f61fbc437099"
+        ],
+        "x": 710,
+        "y": 980,
+        "wires": [
+            [
+                "bd8646658db9e093"
+            ]
+        ]
+    },
+    {
+        "id": "bd8646658db9e093",
+        "type": "switch",
+        "z": "e50697271c87465b",
+        "name": "¿Estado de Conexión?",
+        "property": "status.fill",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "red",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "green",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 960,
+        "y": 940,
+        "wires": [
+            [
+                "4013059a24d84e40"
+            ],
+            [
+                "ad7a21f3bcdfabd9"
+            ]
+        ]
+    },
+    {
+        "id": "4893b34146468c2f",
+        "type": "rbe",
+        "z": "e50697271c87465b",
+        "name": "Filtro Anti-Spam por Equipo",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 1480,
+        "y": 940,
+        "wires": [
+            [
+                "cfa7b2d22a1a8278"
+            ]
+        ]
+    },
+    {
+        "id": "cfa7b2d22a1a8278",
+        "type": "ui_toast",
+        "z": "e50697271c87465b",
+        "position": "top left",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "Entendido",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "Monitor de Hardware",
+        "name": "Alerta en Dashboard",
+        "x": 1720,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "4013059a24d84e40",
+        "type": "change",
+        "z": "e50697271c87465b",
+        "name": "🔴 Alerta Desconexión",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"⚠️ Se desconectó: \" & (status.source.name ? status.source.name : \"(\" & status.source.type & \")\")",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "status.source.id",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1210,
+        "y": 880,
+        "wires": [
+            [
+                "4893b34146468c2f"
+            ]
+        ]
+    },
+    {
+        "id": "ad7a21f3bcdfabd9",
+        "type": "change",
+        "z": "e50697271c87465b",
+        "name": "🟢 Alerta Conexión",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"✅ Conectado: \" & (status.source.name ? status.source.name : \"(\" & status.source.type & \")\")",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "status.source.id",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1200,
+        "y": 960,
+        "wires": [
+            [
+                "4893b34146468c2f"
+            ]
+        ]
+    },
+    {
+        "id": "86ea7b07f3fa3ff5",
+        "type": "ui_chart",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "c0fc10f5416e1921",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Presión izquierda",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "2",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 610,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f302403ef1e22218",
+        "type": "ui_chart",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "c0fc10f5416e1921",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "label": "Presión derecha",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "2",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 600,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8e421a55a373c35a",
+        "type": "csv",
+        "z": "e50697271c87465b",
+        "name": "Configurar Columnas (;)",
+        "sep": ";",
+        "hdrin": false,
+        "hdrout": "once",
+        "multi": "one",
+        "ret": "\\r\\n",
+        "temp": "Fecha_Hora,Iluminacion_LUX,Temperatura_C,Humedad_P,LOGO_Nivel,LOGO_Presion_Izq,LOGO_Presion_Der",
+        "skip": 0,
+        "strings": true,
+        "include_empty_strings": false,
+        "include_null_values": false,
+        "x": 1270,
+        "y": 380,
+        "wires": [
+            [
+                "f6078e15b93856b3"
+            ]
+        ]
+    },
+    {
+        "id": "51baaa70277e5632",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "Consolidar Datos (Excel LatAm)",
+        "func": "// Solo si la grabación está activa\nif (flow.get(\"rec_excel\") === true) {\n    let d = new Date();\n    let timestamp = d.toLocaleString();\n    \n    function formatoExcel(valor) {\n        let num = Number(valor) || 0;\n        return num.toFixed(2).replace('.', ',');\n    }\n\n    // Respetando tu fórmula de escalado de presión intacta\n    let calc_presion_izq = ((((flow.get(\"v_p_izq\")) / 5 - 0.1) / 4)*145.03) || 0;\n\n    msg.payload = {\n        \"Fecha_Hora\": timestamp,\n        \"Iluminacion_LUX\": formatoExcel(flow.get(\"v_lux\")),\n        \"Temperatura_C\": formatoExcel(flow.get(\"v_temp\")),\n        \"Humedad_P\": formatoExcel(flow.get(\"v_hum\")),\n        \"LOGO_Nivel\": formatoExcel(flow.get(\"v_nivel\")),\n        \"LOGO_Presion_Izq\": formatoExcel(calc_presion_izq),\n        \"LOGO_Presion_Der\": formatoExcel(flow.get(\"v_p_der\"))\n    };\n    \n    // Le decimos al nodo CSV/File en qué archivo guardar esta fila\n    msg.filename = flow.get(\"archivo_actual\");\n    \n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 990,
+        "y": 380,
+        "wires": [
+            [
+                "8e421a55a373c35a"
+            ]
+        ]
+    },
+    {
+        "id": "b60b90384c4314ad",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "Generar Archivo y Estado",
+        "func": "if (msg.payload === true) {\n    // 1. Activar bandera de grabación\n    flow.set(\"rec_excel\", true);\n    \n    // 2. Generar nombre único con fecha y hora\n    let d = new Date();\n    let year = d.getFullYear();\n    let month = String(d.getMonth() + 1).padStart(2, '0');\n    let day = String(d.getDate()).padStart(2, '0');\n    let hours = String(d.getHours()).padStart(2, '0');\n    let mins = String(d.getMinutes()).padStart(2, '0');\n    let secs = String(d.getSeconds()).padStart(2, '0');\n    \n    // Se actualizó la ruta al usuario LABELECTRO (puedes cambiar Documents por Downloads si prefieres)\n    let fileName = \"C:\\\\Users\\\\LABELECTRO\\\\Downloads\\\\datos_sistema_\" + year + month + day + \"_\" + hours + mins + secs + \".csv\";\n    \n    // 3. Guardar el nombre en memoria\n    flow.set(\"archivo_actual\", fileName);\n} else {\n    // Detener grabación\n    flow.set(\"rec_excel\", false);\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 740,
+        "wires": [
+            [
+                "d8f46ccf154a1fa5"
+            ]
+        ]
+    },
+    {
+        "id": "f6078e15b93856b3",
+        "type": "file",
+        "z": "e50697271c87465b",
+        "name": "Guardar en Archivo Dinámico",
+        "filename": "filename",
+        "filenameType": "msg",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "utf8",
+        "x": 1540,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6ea205e22afdc1d6",
+        "type": "s7 in",
+        "z": "e50697271c87465b",
+        "endpoint": "0a7e73167088d6ae",
+        "mode": "single",
+        "variable": "AM1 Nivel",
+        "diff": true,
+        "name": "LOGO Nivel",
+        "x": 170,
+        "y": 340,
+        "wires": [
+            [
+                "escala_nivel_id"
+            ]
+        ]
+    },
+    {
+        "id": "escala_nivel_id",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "EscalarN",
+        "func": "let raw = Number(msg.payload) || 0;\n\n// -------------------------------------------------------\n// Sensor: ALS YB2JJ  |  Salida: 4~20mA  |  Rango: 0~1M\n// El LOGO! escala internamente 0-20mA → 0-1000 (entero)\n//\n//   4mA  → raw = 200  → 0 cm   (nivel mínimo)\n//  20mA  → raw = 1000 → 100 cm (nivel máximo)\n//\n// Interpolación lineal:\n//   nivel = (raw - RAW_MIN) / (RAW_MAX - RAW_MIN) * NIVEL_MAX\n// -------------------------------------------------------\n\nconst RAW_MIN   = 200;   // raw del LOGO! @ 4mA\nconst RAW_MAX   = 1000;  // raw del LOGO! @ 20mA\nconst NIVEL_MIN = 0;     // cm\nconst NIVEL_MAX = 100;   // cm  (1 metro)\n\nlet nivel = (((raw - RAW_MIN) / (RAW_MAX - RAW_MIN)) * (NIVEL_MAX - NIVEL_MIN) + NIVEL_MIN)-13;\n\n// Saturación por seguridad (fluctuaciones fuera de rango)\nif (nivel < NIVEL_MIN) nivel = NIVEL_MIN;\nif (nivel > NIVEL_MAX) nivel = NIVEL_MAX;\n\n// Redondear a 2 decimales\nmsg.payload = Math.round(nivel * 100) / 100;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 340,
+        "wires": [
+            [
+                "145466e3f79c589f",
+                "308a7a3fe6a31053"
+            ]
+        ]
+    },
+    {
+        "id": "145466e3f79c589f",
+        "type": "ui_gauge",
+        "z": "e50697271c87465b",
+        "name": "",
+        "group": "f1b77f071d5c0783",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "NIVEL",
+        "label": "cm",
+        "format": "{{value | number:2}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 470,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "308a7a3fe6a31053",
+        "type": "change",
+        "z": "e50697271c87465b",
+        "name": "Mem Nivel",
+        "rules": [
+            {
+                "t": "set",
+                "p": "v_nivel",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 490,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a027f9e6849142f7",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "Escalar P izq",
+        "func": "let raw = Number(msg.payload) || 0;\n\n// -------------------------------------------------------\n// Sensor presión 0~1 MPa  |  Salida: 0.5~4.5V @ Vcc=5V\n// LOGO! escala 0-10V → 0-1000, por tanto:\n//   0.5V → raw = 50  → 0 MPa →   0.00 PSI\n//   4.5V → raw = 450 → 1 MPa → 145.04 PSI\n//\n// PSI = (raw - RAW_MIN) / (RAW_MAX - RAW_MIN) * PSI_MAX\n// -------------------------------------------------------\n\nconst RAW_MIN = 50;       // raw @ 0.5V @ 0 PSI\nconst RAW_MAX = 450;      // raw @ 4.5V @ 145.04 PSI\nconst PSI_MAX = 145.038;\n\nlet presion_PSI = (((raw - RAW_MIN) / (RAW_MAX - RAW_MIN)) * PSI_MAX)-11;\n\n// Saturación por seguridad\nif (presion_PSI < 0) presion_PSI = 0;\nif (presion_PSI > PSI_MAX) presion_PSI = PSI_MAX;\n\nmsg.payload = Math.round(presion_PSI * 100) / 100;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 500,
+        "wires": [
+            [
+                "11bc8937094de9a7",
+                "86ea7b07f3fa3ff5",
+                "25bd373766b9e7be"
+            ]
+        ]
+    },
+    {
+        "id": "7fb32dbe119bd9d4",
+        "type": "function",
+        "z": "e50697271c87465b",
+        "name": "Escalar P der",
+        "func": "let raw = Number(msg.payload) || 0;\n\n// -------------------------------------------------------\n// Sensor presión 0~1 MPa  |  Salida: 0.5~4.5V @ Vcc=5V\n// LOGO! escala 0-10V → 0-1000, por tanto:\n//   0.5V → raw = 50  → 0 MPa →   0.00 PSI\n//   4.5V → raw = 450 → 1 MPa → 145.04 PSI\n//\n// PSI = (raw - RAW_MIN) / (RAW_MAX - RAW_MIN) * PSI_MAX\n// -------------------------------------------------------\n\nconst RAW_MIN = 50;       // raw @ 0.5V @ 0 PSI\nconst RAW_MAX = 450;      // raw @ 4.5V @ 145.04 PSI\nconst PSI_MAX = 145.038;\n\nlet presion_PSI = (((raw - RAW_MIN) / (RAW_MAX - RAW_MIN)) * PSI_MAX) - 11;\n\n// Saturación por seguridad\nif (presion_PSI < 0) presion_PSI = 0;\nif (presion_PSI > PSI_MAX) presion_PSI = PSI_MAX;\n\nmsg.payload = Math.round(presion_PSI * 100) / 100;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 620,
+        "wires": [
+            [
+                "f302403ef1e22218",
+                "c437a8a70ec22ee6",
+                "a260d25b9ed6e880"
+            ]
+        ]
+    },
+    {
+        "id": "b54ec6b79d8e7769",
+        "type": "ui_spacer",
+        "z": "e50697271c87465b",
+        "name": "spacer",
+        "group": "ec5ba61a708753e8",
+        "order": 3,
+        "width": 5,
+        "height": 1
+    },
+    {
+        "id": "0bec5dac5fc69a19",
+        "type": "ui_spacer",
+        "z": "e50697271c87465b",
+        "name": "spacer",
+        "group": "c0fc10f5416e1921",
+        "order": 2,
+        "width": 10,
+        "height": 1
+    },
+    {
+        "id": "d4eeec4d256fa450",
+        "type": "serial-port",
+        "name": "ARD",
+        "serialport": "COM4",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "168eec39b9c1820a",
+        "type": "ui_group",
+        "name": "Interior",
+        "tab": "dffd1736ebe22a66",
+        "order": 2,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0a7e73167088d6ae",
+        "type": "s7 endpoint",
+        "transport": "iso-on-tcp",
+        "address": "192.168.0.3",
+        "port": "102",
+        "rack": "0",
+        "slot": "2",
+        "localtsaphi": "01",
+        "localtsaplo": "00",
+        "remotetsaphi": "02",
+        "remotetsaplo": "00",
+        "connmode": "tsap",
+        "adapter": "",
+        "busaddr": 2,
+        "cycletime": "50",
+        "timeout": 2000,
+        "name": "",
+        "vartable": [
+            {
+                "addr": "DB1,INT1040",
+                "name": "AI6"
+            },
+            {
+                "addr": "DB1,INT1118",
+                "name": "AM1 Nivel"
+            },
+            {
+                "addr": "DB1,INT1120",
+                "name": "AM2 Presion izquierda"
+            },
+            {
+                "addr": "DB1,INT1122",
+                "name": "AM3 Presion derecha"
+            },
+            {
+                "addr": "DB1,INT1124",
+                "name": "AM4"
+            }
+        ]
+    },
+    {
+        "id": "f1b77f071d5c0783",
+        "type": "ui_group",
+        "name": "Exterior",
+        "tab": "dffd1736ebe22a66",
+        "order": 3,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ec5ba61a708753e8",
+        "type": "ui_group",
+        "name": "Adquisición de datos",
+        "tab": "dffd1736ebe22a66",
+        "order": 1,
+        "disp": true,
+        "width": 5,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c0fc10f5416e1921",
+        "type": "ui_group",
+        "name": "Gráficos",
+        "tab": "dffd1736ebe22a66",
+        "order": 4,
+        "disp": true,
+        "width": 10,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "dffd1736ebe22a66",
+        "type": "ui_tab",
+        "name": "Main",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "d38665fa5cd5c90b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-s7": "3.1.1",
+            "node-red-contrib-ui-led": "0.4.11"
+        }
+    }
+]
